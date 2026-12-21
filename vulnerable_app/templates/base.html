@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NoteKeeper</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    nav a { margin-right: 1rem; }
+    .box { border: 1px solid #ddd; border-radius: 6px; padding: 1rem; margin: 1rem 0; }
+    .error { color: #b00020; }
+    .msg { color: #1b5e20; }
+    pre { background: #f4f4f4; padding: .8rem; overflow-x: auto; }
+    input, textarea, select { display: block; margin: .3rem 0 .8rem; padding: .35rem; width: 100%; max-width: 420px; }
+    table { border-collapse: collapse; } td, th { border: 1px solid #ccc; padding: .3rem .6rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>NoteKeeper</strong> |
+    <a href="/">My notes</a>
+    <a href="/search">Search</a>
+    <a href="/tools">Tools</a>
+    <a href="/files">Files</a>
+    <a href="/admin">Admin</a>
+    {% if user %}<a href="/logout">Logout ({{ user.username }})</a>{% else %}<a href="/login">Login</a>{% endif %}
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

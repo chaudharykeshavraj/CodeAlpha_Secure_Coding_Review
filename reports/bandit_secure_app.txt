@@ -1,0 +1,32 @@
+Run started:2026-12-21 10:54:55.810148+00:00
+
+Test results:
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: secure_app/app.py:382:13
+381	        raise RuntimeError("ping is not installed on this server")
+382	    result = subprocess.run([ping, "-c", "1", "-W", "2", str(ip)],
+383	                            capture_output=True, text=True, timeout=5, check=False)
+384	    return result.stdout or result.stderr
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 371
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 1
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 1
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 1
+Files skipped (0):

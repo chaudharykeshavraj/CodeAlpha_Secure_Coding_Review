@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Network &amp; utility tools</h2>
+<div class="box">
+  <h3>Ping a host</h3>
+  <form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="tool" value="ping">
+    <input name="host" placeholder="8.8.8.8"><button>Ping</button></form>
+</div>
+<div class="box">
+  <h3>Calculator</h3>
+  <form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="tool" value="calc">
+    <input name="expression" placeholder="(2 + 3) * 4"><button>Calculate</button></form>
+</div>
+<div class="box">
+  <h3>Link preview</h3>
+  <form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="tool" value="preview">
+    <input name="url" placeholder="https://example.com"><button>Preview</button></form>
+</div>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if output is not none %}<h3>Output</h3><pre>{{ output }}</pre>{% endif %}
+{% endblock %}

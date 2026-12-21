@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ code }} – {{ name }}</h2>
+<p>Something went wrong with that request. <a href="{{ url_for('index') }}">Go back home</a>.</p>
+{% endblock %}

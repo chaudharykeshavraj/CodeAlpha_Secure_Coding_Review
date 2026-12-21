@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Shared files</h2>
+<form method="post" enctype="multipart/form-data">
+  <input type="file" name="file" required>
+  <button type="submit">Upload</button>
+</form>
+<ul>
+{% for f in files %}
+  <li><a href="/download?name={{ f }}">{{ f }}</a></li>
+{% else %}
+  <li>No files uploaded.</li>
+{% endfor %}
+</ul>
+{% endblock %}

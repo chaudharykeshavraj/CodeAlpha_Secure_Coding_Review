@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome, {{ user.username }}</h2>
+<p>Theme: {{ prefs.theme }}</p>
+<div class="box">
+  <h3>New note</h3>
+  <form method="post" action="/notes/new">
+    <label>Title <input name="title" required></label>
+    <label>Body <textarea name="body" rows="4" required></textarea></label>
+    <button type="submit">Save</button>
+  </form>
+</div>
+<h3>Your notes</h3>
+<ul>
+{% for n in notes %}
+  <li><a href="/notes/{{ n.id }}">{{ n.title }}</a> — <a href="/notes/{{ n.id }}/delete">delete</a></li>
+{% else %}
+  <li>No notes yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

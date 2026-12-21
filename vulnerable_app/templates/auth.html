@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ action|capitalize }}</h2>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post">
+  <label>Username <input name="username" required></label>
+  <label>Password <input name="password" type="password" required></label>
+  <button type="submit">{{ action|capitalize }}</button>
+</form>
+{% if action == "login" %}
+<p><a href="/register">Create an account</a> · <a href="/reset">Forgot password?</a></p>
+{% endif %}
+{% endblock %}

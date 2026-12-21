@@ -1,0 +1,20 @@
+ID    Attack                                            Vulnerable app    Secure app
+----------------------------------------------------------------------------------------
+F-02  SQL injection - login bypass as admin             EXPLOITED         blocked           
+F-02  SQL injection - UNION dump of password hashes     EXPLOITED         blocked           
+F-03  Server-side template injection {{7*7}}            EXPLOITED         blocked           
+F-03  Stored XSS in a note                              EXPLOITED         blocked           
+F-05  OS command injection in ping tool                 EXPLOITED         blocked           
+F-06  Code injection through eval() calculator          EXPLOITED         blocked           
+F-07  Pickle cookie -> code execution                   EXPLOITED         blocked           
+F-08  Path traversal - download app.py source           EXPLOITED         blocked           
+F-09  SSRF / local file read via link preview           EXPLOITED         blocked           
+F-10  IDOR - read another user's note                   EXPLOITED         blocked           
+F-11  Forged is_admin cookie -> admin panel             EXPLOITED         blocked           
+F-12  Open redirect after login                         EXPLOITED         blocked           
+F-13  Password reset code shown in page                 EXPLOITED         blocked           
+F-14  Upload a .php web shell                           EXPLOITED         blocked           
+F-15  Cross-site request forgery (no token)             EXPLOITED         blocked           
+F-17  Stack trace returned to the browser               EXPLOITED         blocked           
+----------------------------------------------------------------------------------------
+Attacks that worked: vulnerable app 16/16, secure app 0/16
